@@ -17,6 +17,11 @@ on:
         required: false
         type: boolean
         default: false
+      js_version:
+        description: '@flexmonster/js peer dependency version (defaults to version)'
+        required: false
+        type: string
+        default: ''
 
 jobs:
   publish:
@@ -34,12 +39,14 @@ jobs:
         run: |
           VERSION="${{ inputs.version }}"
           DIST_TAG="${{ inputs.tag }}"
+          JS_VERSION="${{ inputs.js_version }}"
           if [ -n "$DIST_TAG" ]; then
             TAG_FLAG="--tag $DIST_TAG"
           else
             TAG_FLAG=""
           fi
           echo "value=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "js_value=${JS_VERSION:-$VERSION}" >> "$GITHUB_OUTPUT"
           echo "dist_tag=$DIST_TAG" >> "$GITHUB_OUTPUT"
           echo "tag_flag=$TAG_FLAG" >> "$GITHUB_OUTPUT"
 
@@ -64,7 +71,7 @@ jobs:
 
       - name: Bump @flexmonster/js peer dependency
         env:
-          NEW_VERSION: ${{ steps.version.outputs.value }}
+          NEW_VERSION: ${{ steps.version.outputs.js_value }}
         run: |
           node -e "
             const fs = require('fs');
