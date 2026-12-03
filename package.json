@@ -1,12 +1,32 @@
 {
   "name": "@flexmonster/react",
   "version": "3.0.0-preview.3.1",
-  "license": "https://www.flexmonster.com/software-license-agreement/",
+  "description": "React wrapper for Flexmonster Pivot 3.0",
+  "keywords": [
+    "react",
+    "nextjs",
+    "next.js",
+    "flexmonster",
+    "pivot-table",
+    "pivot",
+    "charts",
+    "data-visualization",
+    "ssr",
+    "server-side-rendering",
+    "client-component"
+  ],
   "homepage": "https://prerelease.flexmonster.com/",
-  "description": "React wrapper for Flexmonster Pivot",
+  "bugs": {
+    "url": "https://flexmonster.com/technical-support/"
+  },
+  "license": "SEE LICENSE IN LICENSE",
   "author": {
     "name": "Flexmonster",
     "email": "help@flexmonster.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/flexmonster/react"
   },
   "main": "dist/index.cjs.js",
   "module": "dist/index.esm.js",
@@ -36,23 +56,6 @@
     "build": "rollup -c",
     "dev": "rollup -c -w",
     "test": "echo \"Error: no test specified\" && exit 1"
-  },
-  "keywords": [
-    "react",
-    "nextjs",
-    "next.js",
-    "flexmonster",
-    "pivot-table",
-    "pivot",
-    "charts",
-    "data-visualization",
-    "ssr",
-    "server-side-rendering",
-    "client-component"
-  ],
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/flexmonster/react"
   },
   "peerDependencies": {
     "@flexmonster/js": "3.0.0-preview.5.1",
