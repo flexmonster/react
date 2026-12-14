@@ -1,14 +1,14 @@
 "use client";
 
 import React, { useContext, useEffect, useId, useRef, forwardRef, useImperativeHandle } from 'react';
-import { PivotFieldList, type IFMPivotFieldList, type IFMPivotFieldListOptionsInputParams, type StateInputParams } from '@flexmonster/js';
+import { PivotFieldList, type IFMPivotFieldList, type IFMPivotFieldListOptionsInputParams, type IFMStateInputParams } from '@flexmonster/js';
 import { FMStateContext } from './FMStateContext';
 
 export interface FMPivotFieldListRef extends IFMPivotFieldList {
 }
 
 export interface FMPivotFieldListProps {
-  state?: StateInputParams;
+  state?: IFMStateInputParams;
   options?: IFMPivotFieldListOptionsInputParams;
 }
 

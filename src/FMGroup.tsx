@@ -1,11 +1,11 @@
 "use client";
 
 import React from 'react';
-import type { StateInputParams } from '@flexmonster/js';
+import type { IFMStateInputParams } from '@flexmonster/js';
 import { FMStateContext } from './FMStateContext';
 
 export interface FMGroupProps {
-    state?: StateInputParams;
+    state?: IFMStateInputParams;
     children?: React.ReactNode;
 }
 

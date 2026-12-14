@@ -4,7 +4,7 @@ import type {
   DatasetInputParams,
   FMGroupViewType,
   IFMFlexmonsterOptionsInputParams,
-  StateInputParams,
+  IFMStateInputParams,
 } from '@flexmonster/js'
 // Everything comes from the package entry point, which `file:..` resolves to the
 // build in ../dist — run `npm run build` in the repo root after changing the wrapper.
@@ -59,7 +59,7 @@ const dataset: DatasetInputParams = {
   },
 }
 
-const stateFmFlexmonster: StateInputParams = {
+const stateFmFlexmonster: IFMStateInputParams = {
   id: 'state-0',
   dataset,
   slice: {
@@ -69,7 +69,7 @@ const stateFmFlexmonster: StateInputParams = {
   },
 }
 
-const stateFmFlexmonsterSimple: StateInputParams = {
+const stateFmFlexmonsterSimple: IFMStateInputParams = {
   id: 'state-0',
   dataset,
   slice: {
@@ -79,12 +79,12 @@ const stateFmFlexmonsterSimple: StateInputParams = {
   },
 }
 
-const stateFmFlat: StateInputParams = {
+const stateFmFlat: IFMStateInputParams = {
   id: 'state-1',
   dataset,
 }
 
-const stateFmPivot: StateInputParams = {
+const stateFmPivot: IFMStateInputParams = {
   id: 'state-2',
   dataset,
   slice: {
@@ -110,7 +110,7 @@ export default function App() {
   const toolbarPivotRef = useRef<FMToolbarRef>(null)
 
   const [currentStateFmFlexmonster, setCurrentStateFmFlexmonster] =
-    useState<StateInputParams>(stateFmFlexmonster)
+    useState<IFMStateInputParams>(stateFmFlexmonster)
 
   // API call helpers — the refs are filled once the components are mounted
   function getCellFlat() {
