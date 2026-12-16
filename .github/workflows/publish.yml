@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: 'Version to publish (used for @flexmonster/react and the @flexmonster/js peer dependency)'
+        description: 'Version to publish (used for @flexmonster/react and the @flexmonster/js dependency)'
         required: true
         type: string
       tag:
@@ -18,7 +18,7 @@ on:
         type: boolean
         default: false
       js_version:
-        description: '@flexmonster/js peer dependency version (defaults to version)'
+        description: '@flexmonster/js dependency version (defaults to version)'
         required: false
         type: string
         default: ''
@@ -69,17 +69,16 @@ jobs:
       - name: Set package version
         run: npm version "${{ steps.version.outputs.value }}" --no-git-tag-version
 
-      - name: Bump @flexmonster/js peer dependency
+      - name: Pin @flexmonster/js dependency
         env:
           NEW_VERSION: ${{ steps.version.outputs.js_value }}
         run: |
           node -e "
             const fs = require('fs');
             const pkg = JSON.parse(fs.readFileSync('package.json', 'utf8'));
-            if (pkg.peerDependencies && pkg.peerDependencies['@flexmonster/js']) {
-              pkg.peerDependencies['@flexmonster/js'] = process.env.NEW_VERSION;
-              fs.writeFileSync('package.json', JSON.stringify(pkg, null, 2) + '\n');
-            }
+            if (pkg.peerDependencies) delete pkg.peerDependencies['@flexmonster/js'];
+            pkg.dependencies = { ...pkg.dependencies, '@flexmonster/js': process.env.NEW_VERSION };
+            fs.writeFileSync('package.json', JSON.stringify(pkg, null, 2) + '\n');
           "
 
       - name: Install dependencies

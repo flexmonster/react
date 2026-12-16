@@ -1,14 +1,14 @@
 "use client";
 
 import React, { useContext, useEffect, useId, useRef, forwardRef, useImperativeHandle } from 'react';
-import { FlatFieldList, type IFMFlatFieldList, type IFMFlatFieldListOptionsInputParams, type StateInputParams } from '@flexmonster/js';
+import { FlatFieldList, type IFMFlatFieldList, type IFMFlatFieldListOptionsInputParams, type IFMStateInputParams } from '@flexmonster/js';
 import { FMStateContext } from './FMStateContext';
 
 export interface FMFlatFieldListRef extends IFMFlatFieldList {
 }
 
 export interface FMFlatFieldListProps {
-  state?: StateInputParams;
+  state?: IFMStateInputParams;
   options?: IFMFlatFieldListOptionsInputParams;
 }
 

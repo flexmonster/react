@@ -1,14 +1,14 @@
 "use client";
 
 import React, { useContext, useEffect, useId, useRef, forwardRef, useImperativeHandle } from 'react';
-import { Toolbar, type IFMToolbar, type IFMToolbarOptionsInputParams, type StateInputParams } from '@flexmonster/js';
+import { Toolbar, type IFMToolbar, type IFMToolbarOptionsInputParams, type IFMStateInputParams } from '@flexmonster/js';
 import { FMStateContext } from './FMStateContext';
 
 export interface FMToolbarRef extends IFMToolbar {
 }
 
 export interface FMToolbarProps {
-  state?: StateInputParams;
+  state?: IFMStateInputParams;
   options?: IFMToolbarOptionsInputParams;
   for?: string;
 }

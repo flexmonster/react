@@ -1,14 +1,14 @@
 "use client";
 
 import React, { useContext, useEffect, useId, useRef, forwardRef, useImperativeHandle } from 'react';
-import { FlatTable, type IFMFlatTable, type IFMFlatTableOptionsInputParams, type StateInputParams } from '@flexmonster/js';
+import { FlatTable, type IFMFlatTable, type IFMFlatTableOptionsInputParams, type IFMStateInputParams } from '@flexmonster/js';
 import { FMStateContext } from './FMStateContext';
 
 export interface FMFlatTableRef extends IFMFlatTable {
 }
 
 export interface FMFlatTableProps {
-  state?: StateInputParams;
+  state?: IFMStateInputParams;
   options?: IFMFlatTableOptionsInputParams;
   name?: string;
 }

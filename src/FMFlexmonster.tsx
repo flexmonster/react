@@ -1,14 +1,14 @@
 "use client";
 
 import React, { useContext, useEffect, useId, useRef, forwardRef, useImperativeHandle } from 'react';
-import { Flexmonster, IFMFlexmonsterInputParams, type IFMFlexmonster, type IFMFlexmonsterOptionsInputParams, type StateInputParams } from '@flexmonster/js';
+import { Flexmonster, IFMFlexmonsterInputParams, type IFMFlexmonster, type IFMFlexmonsterOptionsInputParams, type IFMStateInputParams } from '@flexmonster/js';
 import { FMStateContext } from './FMStateContext';
 
 export interface FMFlexmonsterRef extends IFMFlexmonster {
 }
 
 export interface FMFlexmonsterProps extends IFMFlexmonsterInputParams {
-  state?: StateInputParams;
+  state?: IFMStateInputParams;
   options?: IFMFlexmonsterOptionsInputParams;
 }
 
